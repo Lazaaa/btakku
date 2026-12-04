@@ -40,6 +40,8 @@ class BtWidget : AppWidgetProvider() {
 
             BluetoothDevice.ACTION_ACL_CONNECTED,
             "android.bluetooth.adapter.action.STATE_CHANGED" -> updateNowAndLater(ctx)
+
+            Intent.ACTION_MY_PACKAGE_REPLACED -> updateAll(ctx)
         }
     }
 
@@ -77,7 +79,7 @@ class BtWidget : AppWidgetProvider() {
             views.setTextViewText(R.id.widget_time, "Frissítve: $time · koppints a frissítéshez")
 
             // Koppintás: engedély hiányában az app nyílik meg, különben frissítés
-            val click: PendingIntent = if (result is BtReader.Result.NoPermission) {
+            val click: PendingIntent = if (result.needsPermission) {
                 PendingIntent.getActivity(
                     ctx, 0, Intent(ctx, MainActivity::class.java),
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE

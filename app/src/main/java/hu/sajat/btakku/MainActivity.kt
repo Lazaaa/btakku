@@ -23,7 +23,7 @@ class MainActivity : Activity() {
             setPadding(pad, pad * 2, pad, pad)
         }
         root.addView(TextView(this).apply {
-            text = "Csatlakoztatott Bluetooth-eszközök"
+            text = "Csatlakoztatott eszközök akkuja"
             textSize = 20f
         })
         list = TextView(this).apply {
@@ -42,7 +42,7 @@ class MainActivity : Activity() {
             setOnClickListener { refresh() }
         })
         root.addView(TextView(this).apply {
-            text = "Tipp: tedd ki a „Bluetooth akkuk” widgetet a kezdőképernyőre " +
+            text = "Tipp: tedd ki a „Eszköz akkuk” widgetet a kezdőképernyőre " +
                 "(hosszan nyomva a képernyőn → Widgetek → BT Akku)."
             textSize = 13f
             gravity = Gravity.START
